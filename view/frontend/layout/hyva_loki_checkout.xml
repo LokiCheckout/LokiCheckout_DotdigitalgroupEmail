@@ -3,11 +3,11 @@
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
         <referenceContainer name="before.body.end">
-            <block class="Dotdigitalgroup\Email\Block\EmailCapture"
-                   name="ddg.email_capture.checkout"
-                   template="LokiCheckout_DotdigitalgroupEmail::email/email_capture.phtml">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="dotdigital.email.capture"
+                   template="Dotdigitalgroup_Email::tracking/dotdigital_email_capture.phtml">
                 <arguments>
-                    <argument name="email_capture_type" xsi:type="string">checkout</argument>
+                    <argument name="view_model" xsi:type="object">Dotdigitalgroup\Email\ViewModel\DotdigitalEmailCaptureView</argument>
                 </arguments>
             </block>
         </referenceContainer>
