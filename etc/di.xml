@@ -8,7 +8,7 @@
         </arguments>
     </type>
 
-    <type name="Dotdigitalgroup\Sms\Model\Connector\Module">
-        <plugin name="luma_checkout_dotdigitalgroup_email" type="LokiCheckout\DotdigitalgroupEmail\Plugin\ModulePlugin" sortOrder="10"/>
+    <type name="Dotdigitalgroup\Email\Model\Connector\Module">
+        <plugin name="loki_checkout_dotdigitalgroup_email" type="LokiCheckout\DotdigitalgroupEmail\Plugin\ModulePlugin" sortOrder="10"/>
     </type>
 </config>
