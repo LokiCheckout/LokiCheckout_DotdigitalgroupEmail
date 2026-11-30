@@ -10,6 +10,8 @@ class EmailCaptureSelectorsPlugin
     public const EMAIL_SELECTOR = '#loki-checkout-customer-customer-email-field';
 
     /**
+     * Add the Loki Checkout email field to the email capture selectors of the checkout
+     *
      * @param DotdigitalEmailCaptureView $subject
      * @param mixed $result
      * @return array

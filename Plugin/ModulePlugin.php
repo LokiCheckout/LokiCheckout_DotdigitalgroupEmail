@@ -29,6 +29,11 @@ class ModulePlugin
         ];
     }
 
+    /**
+     * Get the version of this composer package
+     *
+     * @return string
+     */
     private function getVersion(): string
     {
         if (false === InstalledVersions::isInstalled(self::PACKAGE_NAME)) {

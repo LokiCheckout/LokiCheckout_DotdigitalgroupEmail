@@ -4,6 +4,7 @@
         <sequence>
             <module name="Dotdigitalgroup_Email"/>
             <module name="LokiCheckout_Core"/>
+            <module name="Magento_Store"/>
         </sequence>
     </module>
 </config>
