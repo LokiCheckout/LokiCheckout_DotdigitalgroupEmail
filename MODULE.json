@@ -62,7 +62,8 @@
     "composer_name": "loki-checkout/magento2-dotdigitalgroup-email",
     "sequence": [
         "Dotdigitalgroup_Email",
-        "LokiCheckout_Core"
+        "LokiCheckout_Core",
+        "Magento_Store"
     ],
     "php_versions": [
         "8.1",
