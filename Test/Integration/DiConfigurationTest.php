@@ -2,6 +2,7 @@
 
 namespace LokiCheckout\DotdigitalgroupEmail\Test\Integration;
 
+use Composer\InstalledVersions;
 use Dotdigitalgroup\Email\Model\Connector\Module;
 use Dotdigitalgroup\Email\ViewModel\DotdigitalEmailCaptureView;
 use LokiCheckout\Core\Config\LokiCheckoutModules;
@@ -36,6 +37,16 @@ class DiConfigurationTest extends TestCase
 
         $this->assertContains(Module::MODULE_DESCRIPTION, $names);
         $this->assertContains(ModulePlugin::MODULE_DESCRIPTION, $names);
+    }
+
+    public function testActiveModulesContainInstalledVersionOfLokiModule(): void
+    {
+        $module = Bootstrap::getObjectManager()->create(Module::class);
+        $versions = array_column($module->fetchActiveModules(), 'version', 'name');
+        $installedVersion = InstalledVersions::getPrettyVersion(ModulePlugin::PACKAGE_NAME);
+
+        $this->assertNotEmpty($installedVersion);
+        $this->assertSame($installedVersion, $versions[ModulePlugin::MODULE_DESCRIPTION] ?? null);
     }
 
     public function testEmailCapturePluginIsOnlyRegisteredInFrontend(): void

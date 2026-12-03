@@ -2,6 +2,7 @@
 
 namespace LokiCheckout\DotdigitalgroupEmail\Test\Unit\Plugin;
 
+use Composer\InstalledVersions;
 use Dotdigitalgroup\Email\Model\Connector\Module;
 use LokiCheckout\DotdigitalgroupEmail\Plugin\ModulePlugin;
 use PHPUnit\Framework\TestCase;
@@ -18,7 +19,10 @@ class ModulePluginTest extends TestCase
         $this->assertCount(2, $modules);
         $this->assertSame($existing, $modules[0]);
         $this->assertSame(ModulePlugin::MODULE_DESCRIPTION, $modules[1]['name']);
-        $this->assertIsString($modules[1]['version']);
+        $this->assertSame(
+            (string)InstalledVersions::getPrettyVersion(ModulePlugin::PACKAGE_NAME),
+            $modules[1]['version']
+        );
     }
 
     public function testAddsLokiModuleWithoutExistingModules(): void
