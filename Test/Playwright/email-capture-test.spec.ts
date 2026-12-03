@@ -2,9 +2,22 @@ import {Field, PaymentMethod, PlaceOrderButton, ShippingMethod, SuccessPage} fro
 import {setupCheckout} from '@loki/setup-checkout';
 import {expect, test} from '@loki/test';
 import merge from '@loki/util/merge';
+import {execFileSync} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
 import config, {EMAIL_CAPTURE_URL, EMAIL_SELECTOR, themes, withTheme} from './config/config';
 
 const email = 'dotdigital@example.com';
+
+const getActiveQuoteEmails = (...emails: string[]): string[] => {
+    const root = process.env.MAGENTO_ROOT || '/tmp/magento';
+    const script = 'vendor/loki-checkout/magento2-dotdigitalgroup-email/Test/Playwright/helpers/quote-emails.php';
+    const container = process.env.PHP_CONTAINER;
+    const output = container
+        ? execFileSync('docker', ['exec', '-w', root, container, 'php', script, ...emails], {encoding: 'utf8'})
+        : execFileSync('php', [script, ...emails], {cwd: root, encoding: 'utf8'});
+
+    return JSON.parse(output);
+};
 
 test.describe('LokiCheckout_DotdigitalgroupEmail', () => {
     for (const theme of themes) {
@@ -44,6 +57,33 @@ test.describe('LokiCheckout_DotdigitalgroupEmail', () => {
 
             const response = await request.response();
             expect(response?.status()).toBe(200);
+        });
+
+        test(`should keep the corrected email address on the abandoned quote (${theme.name})`, async ({page, context}) => {
+            const id = randomUUID();
+            const firstEmail = `dotdigital-first-${id}@example.com`;
+            const correctedEmail = `dotdigital-corrected-${id}@example.com`;
+
+            const captureResponse = (expectedEmail: string) => page.waitForResponse(response =>
+                response.url().includes(EMAIL_CAPTURE_URL)
+                && response.request().method() === 'POST'
+                && new URLSearchParams(response.request().postData() ?? '').get('email') === expectedEmail
+            );
+
+            await setupCheckout(page, context, withTheme(config, theme));
+
+            const emailField = new Field(page, 'customer.email');
+            const firstResponse = captureResponse(firstEmail);
+            await emailField.fill(firstEmail);
+            expect((await firstResponse).status()).toBe(200);
+
+            const correctedResponse = captureResponse(correctedEmail);
+            await emailField.fill(correctedEmail);
+            expect((await correctedResponse).status()).toBe(200);
+
+            await page.goto('/');
+
+            await expect.poll(() => getActiveQuoteEmails(firstEmail, correctedEmail)).toEqual([correctedEmail]);
         });
 
         test(`should not post the email address when email capture is disabled (${theme.name})`, async ({page, context}) => {
