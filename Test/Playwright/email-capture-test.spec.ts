@@ -13,7 +13,7 @@ const getActiveQuoteEmails = (...emails: string[]): string[] => {
     const script = 'vendor/loki-checkout/magento2-dotdigitalgroup-email/Test/Playwright/helpers/quote-emails.php';
     const container = process.env.PHP_CONTAINER;
     const output = container
-        ? execFileSync('docker', ['exec', '-w', root, container, 'php', script, ...emails], {encoding: 'utf8'})
+        ? execFileSync('docker', ['exec', '-u', 'root', '-w', root, container, 'php', script, ...emails], {encoding: 'utf8'})
         : execFileSync('php', [script, ...emails], {cwd: root, encoding: 'utf8'});
 
     return JSON.parse(output);
