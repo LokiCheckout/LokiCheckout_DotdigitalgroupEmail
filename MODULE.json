@@ -63,6 +63,8 @@
     "sequence": [
         "Dotdigitalgroup_Email",
         "LokiCheckout_Core",
+        "Magento_Checkout",
+        "Magento_Quote",
         "Magento_Store"
     ],
     "php_versions": [
