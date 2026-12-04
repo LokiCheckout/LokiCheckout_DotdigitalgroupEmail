@@ -1,6 +1,6 @@
 {
     "name": "loki-checkout/magento2-dotdigitalgroup-email",
-    "version": "0.0.1",
+    "version": "1.0.0",
     "description": "Compatibility module for the Dotdigital Email module",
     "keywords": [
         "loki-checkout",
