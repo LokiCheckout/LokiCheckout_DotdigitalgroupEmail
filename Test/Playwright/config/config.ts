@@ -15,6 +15,9 @@ export const withTheme = (config: any, theme: Theme) => merge(config, {theme: th
 
 export const EMAIL_SELECTOR = '#loki-checkout-customer-customer-email-field';
 export const EMAIL_CAPTURE_URL = 'connector/ajax/emailcapture';
+export const EMAIL_CAPTURE_CONFIG = 'connector_configuration/abandoned_carts/email_capture';
+export const TRACKING_PROFILE_CONFIG = 'connector_configuration/tracking/tracking_profile_id';
+export const TRACKING_PROFILE_ID = 'loki-test-profile';
 
 export default merge(coreConfig, {
     modules: [
@@ -24,6 +27,7 @@ export default merge(coreConfig, {
         'checkout/options/guest_checkout': 1,
         'carriers/flatrate/active': 1,
         'payment/checkmo/active': 1,
-        'connector_configuration/abandoned_carts/email_capture': 1,
+        [EMAIL_CAPTURE_CONFIG]: 1,
+        [TRACKING_PROFILE_CONFIG]: '',
     }
 });
