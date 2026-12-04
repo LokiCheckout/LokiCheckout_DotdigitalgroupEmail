@@ -64,6 +64,7 @@
         "Dotdigitalgroup_Email",
         "LokiCheckout_Core",
         "Magento_Checkout",
+        "Magento_Customer",
         "Magento_Quote",
         "Magento_Store"
     ],
