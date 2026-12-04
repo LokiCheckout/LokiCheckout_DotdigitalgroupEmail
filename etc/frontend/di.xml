@@ -3,4 +3,8 @@
     <type name="Dotdigitalgroup\Email\ViewModel\DotdigitalEmailCaptureView">
         <plugin name="loki_checkout_dotdigitalgroup_email_capture_selectors" type="LokiCheckout\DotdigitalgroupEmail\Plugin\EmailCaptureSelectorsPlugin" sortOrder="10"/>
     </type>
+
+    <type name="Magento\Checkout\CustomerData\Cart">
+        <plugin name="loki_checkout_dotdigitalgroup_email_masked_quote_id" type="LokiCheckout\DotdigitalgroupEmail\Plugin\CartSectionMaskedQuoteIdPlugin" sortOrder="10"/>
+    </type>
 </config>

@@ -1,0 +1,16 @@
+<?php declare(strict_types=1);
+
+use Dotdigitalgroup\Email\ViewModel\DotdigitalConfigurationView;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * @var Template $block
+ * @var Escaper $escaper
+ * @var DotdigitalConfigurationView $viewModel
+ */
+$viewModel = $block->getData('view_model');
+$scriptUrl = $block->getViewFileUrl('LokiCheckout_DotdigitalgroupEmail::js/dotdigital-configuration.js');
+?>
+<?= /** @noEscape */ $viewModel->renderConfig() ?>
+<script src="<?= $escaper->escapeUrl($scriptUrl) ?>"></script>

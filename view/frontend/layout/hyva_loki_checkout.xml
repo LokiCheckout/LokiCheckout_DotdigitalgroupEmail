@@ -4,12 +4,31 @@
     <body>
         <referenceContainer name="before.body.end">
             <block class="Magento\Framework\View\Element\Template"
+                   name="dotdigital.tag"
+                   template="Dotdigitalgroup_Email::tracking/dotdigital_tag.phtml"
+                   ifconfig="connector_configuration/tracking/tracking_profile_id">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Dotdigitalgroup\Email\ViewModel\DotdigitalTagView</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Template"
                    name="dotdigital.email.capture"
-                   template="Dotdigitalgroup_Email::tracking/dotdigital_email_capture.phtml">
+                   template="Dotdigitalgroup_Email::tracking/dotdigital_email_capture.phtml"
+                   after="dotdigital.tag">
                 <arguments>
                     <argument name="view_model" xsi:type="object">Dotdigitalgroup\Email\ViewModel\DotdigitalEmailCaptureView</argument>
                 </arguments>
             </block>
+            <block class="Magento\Framework\View\Element\Template"
+                   name="dotdigital.configuration"
+                   template="LokiCheckout_DotdigitalgroupEmail::tracking/configuration.phtml"
+                   ifconfig="connector_configuration/tracking/tracking_profile_id"
+                   after="dotdigital.email.capture">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Dotdigitalgroup\Email\ViewModel\DotdigitalConfigurationView</argument>
+                </arguments>
+            </block>
         </referenceContainer>
+        <referenceBlock name="loki-checkout.dotdigital.load-cart-section" remove="true"/>
     </body>
 </page>
