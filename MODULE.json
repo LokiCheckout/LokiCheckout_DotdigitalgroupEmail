@@ -57,7 +57,11 @@
     ],
     "components": [],
     "config": [],
-    "tests": [],
+    "tests": {
+        "unit": 7,
+        "integration": 20,
+        "functional": 0
+    },
     "module_name": "LokiCheckout_DotdigitalgroupEmail",
     "composer_name": "loki-checkout/magento2-dotdigitalgroup-email",
     "sequence": [
