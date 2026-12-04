@@ -5,6 +5,7 @@ namespace LokiCheckout\DotdigitalgroupEmail\Test\Integration;
 use LokiCheckout\DotdigitalgroupEmail\Plugin\CartSectionMaskedQuoteIdPlugin;
 use Magento\Checkout\CustomerData\Cart;
 use Magento\Checkout\Model\Session as CheckoutSession;
+use Magento\Quote\Api\CartRepositoryInterface;
 use Magento\Quote\Model\ResourceModel\Quote\QuoteIdMask as QuoteIdMaskResource;
 use Magento\Quote\Test\Fixture\GuestCart;
 use Magento\TestFramework\Fixture\AppArea;
@@ -19,6 +20,11 @@ use PHPUnit\Framework\TestCase;
 #[DbIsolation(true)]
 class CartSectionTest extends TestCase
 {
+    protected function tearDown(): void
+    {
+        Bootstrap::getObjectManager()->get(CheckoutSession::class)->clearQuote();
+    }
+
     public function testPluginIsRegisteredInFrontend(): void
     {
         $plugins = Bootstrap::getObjectManager()
@@ -37,7 +43,7 @@ class CartSectionTest extends TestCase
     {
         $quoteId = $this->loadCartIntoSession();
 
-        $sectionData = Bootstrap::getObjectManager()->create(Cart::class)->getSectionData();
+        $sectionData = $this->getPluginSectionData();
 
         $this->assertNotEmpty($sectionData['masked_quote_id'] ?? null);
         $this->assertSame(
@@ -52,15 +58,27 @@ class CartSectionTest extends TestCase
     {
         $this->loadCartIntoSession();
 
-        $sectionData = Bootstrap::getObjectManager()->create(Cart::class)->getSectionData();
+        $this->assertSame(['summary_count' => 0], $this->getPluginSectionData());
+    }
 
-        $this->assertArrayNotHasKey('masked_quote_id', $sectionData);
+    private function getPluginSectionData(): array
+    {
+        $objectManager = Bootstrap::getObjectManager();
+
+        return $objectManager->create(CartSectionMaskedQuoteIdPlugin::class)->afterGetSectionData(
+            $objectManager->get(Cart::class),
+            ['summary_count' => 0]
+        );
     }
 
     private function loadCartIntoSession(): int
     {
         $quoteId = (int)DataFixtureStorageManager::getStorage()->get('cart')->getId();
-        Bootstrap::getObjectManager()->get(CheckoutSession::class)->setQuoteId($quoteId);
+        $quote = Bootstrap::getObjectManager()->get(CartRepositoryInterface::class)->get($quoteId);
+
+        $checkoutSession = Bootstrap::getObjectManager()->get(CheckoutSession::class);
+        $checkoutSession->clearQuote();
+        $checkoutSession->replaceQuote($quote);
 
         return $quoteId;
     }
