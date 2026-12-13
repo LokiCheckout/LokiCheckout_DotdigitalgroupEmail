@@ -45,6 +45,11 @@ class CartSectionMaskedQuoteIdPlugin
             return $result;
         }
 
+        $quote = $this->checkoutSession->getQuote();
+        if ((int)$quote->getId() !== $quoteId || $quote->getCustomerId()) {
+            return $result;
+        }
+
         $result['masked_quote_id'] = $this->getMaskedQuoteId($quoteId);
 
         return $result;
