@@ -1,15 +1,17 @@
 import coreConfig from '@loki-checkout/config';
 import merge from '@loki/util/merge';
 
-export type Theme = {
-    name: string;
-    theme: string;
+const allThemes = {
+    luma: {name: 'Luma', theme: 'Magento/luma'},
+    hyva: {name: 'Hyvä', theme: 'Hyva/default-csp'},
 };
 
-export const themes: Theme[] = [
-    {name: 'Luma', theme: 'Magento/luma'},
-    {name: 'Hyvä', theme: 'Hyva/default-csp'},
-];
+export type Theme = typeof allThemes[keyof typeof allThemes];
+
+const ciTheme = process.env.PLAYWRIGHT_THEME?.trim();
+export const themes = Object.entries(allThemes)
+    .filter(([name]) => !ciTheme || name === ciTheme)
+    .map(([, theme]) => theme);
 
 export const withTheme = (config: any, theme: Theme) => merge(config, {theme: theme.theme});
 
