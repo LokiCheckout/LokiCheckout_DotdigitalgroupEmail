@@ -3,6 +3,10 @@
 use Magento\Framework\App\Bootstrap;
 use Magento\Framework\App\ResourceConnection;
 
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+
 $emails = array_slice($_SERVER['argv'] ?? [], 1);
 foreach ($emails as $email) {
     if (!preg_match('/^[a-z0-9.+-]+@example\.com$/', $email)) {
