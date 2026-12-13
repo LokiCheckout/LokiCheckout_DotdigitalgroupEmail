@@ -2,6 +2,7 @@
 
 namespace LokiCheckout\DotdigitalgroupEmail\Test\Integration;
 
+use Dotdigitalgroup\Email\Helper\Config;
 use Dotdigitalgroup\Email\ViewModel\DotdigitalConfigurationView;
 use Dotdigitalgroup\Email\ViewModel\DotdigitalEmailCaptureView;
 use Dotdigitalgroup\Email\ViewModel\DotdigitalTagView;
@@ -31,6 +32,7 @@ class LayoutTest extends TestCase
         $blocks = $this->getBlocks('hyva_loki_checkout', 'dotdigital.email.capture');
 
         $this->assertCount(1, $blocks);
+        $this->assertSame(Config::XML_PATH_CONNECTOR_EMAIL_CAPTURE, (string)$blocks[0]['ifconfig']);
         $this->assertSame(
             'Dotdigitalgroup_Email::tracking/dotdigital_email_capture.phtml',
             (string)$blocks[0]['template']

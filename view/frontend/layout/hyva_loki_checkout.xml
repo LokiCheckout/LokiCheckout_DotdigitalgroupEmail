@@ -1,6 +1,9 @@
 <?xml version="1.0"?>
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <script src="LokiCheckout_DotdigitalgroupEmail::js/dotdigital-configuration.js" defer="defer"/>
+    </head>
     <body>
         <referenceContainer name="before.body.end">
             <block class="Magento\Framework\View\Element\Template"
@@ -14,6 +17,7 @@
             <block class="Magento\Framework\View\Element\Template"
                    name="dotdigital.email.capture"
                    template="Dotdigitalgroup_Email::tracking/dotdigital_email_capture.phtml"
+                   ifconfig="connector_configuration/abandoned_carts/email_capture"
                    after="dotdigital.tag">
                 <arguments>
                     <argument name="view_model" xsi:type="object">Dotdigitalgroup\Email\ViewModel\DotdigitalEmailCaptureView</argument>

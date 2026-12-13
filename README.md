@@ -29,7 +29,7 @@ bin/magento module:enable LokiCheckout_DotdigitalgroupEmail
 This module makes the Dotdigital extension (`dotdigital/dotdigital-magento2-extension` 4.38 or higher) work with the Loki Checkout, both in Luma and Hyvä:
 
 - **Email capture for abandoned carts**: The email address entered in the Loki Checkout email field is posted to Dotdigital, so that it is stored on the quote and abandoned cart emails can be sent to guests;
-- **Web behaviour tracking**: The Dotdigital tracking tag is loaded in the Loki Checkout and the entered email address is used to identify the visitor. Because Dotdigital only sends tracking calls after its configuration received the masked ID of the cart, this module adds `masked_quote_id` to the `cart` customer-data section when tracking is enabled (on any storefront page);
+- **Web behaviour tracking**: When tracking is enabled, this module adds `masked_quote_id` to the `cart` customer-data section for guest quotes on any storefront page. It leaves identifiers supplied by other modules unchanged. On Hyvä, identifying a visitor by email also requires Easy Email Capture. Luma retains Dotdigital's standard identification behavior;
 - **Connector reporting**: The Dotdigital connector lists this module with its installed version.
 
 The documented behaviour is described in the user stories in the `stories/` folder.

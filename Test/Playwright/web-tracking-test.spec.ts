@@ -24,7 +24,7 @@ const trackingConfig = (trackingProfileId: string) => merge(config, {
 
 test.describe('LokiCheckout_DotdigitalgroupEmail web behaviour tracking', () => {
     for (const theme of themes) {
-        test(`should load the tracking tag and identify the email when tracking is enabled (${theme.name})`, async ({page, context}) => {
+        test(`should track the cart with email capture disabled (${theme.name})`, async ({page, context}) => {
             const tagRequests: string[] = [];
             await page.route(TAG_SCRIPT, async route => {
                 tagRequests.push(route.request().url());
@@ -43,13 +43,24 @@ test.describe('LokiCheckout_DotdigitalgroupEmail web behaviour tracking', () => 
             await expect.poll(() => tagRequests.length).toBe(1);
             expect(tagRequests[0]).toContain('.ddlnk.net/' + TRACKING_PROFILE_ID + '/ddgtag.js');
 
+            if (theme.name === 'Hyvä') {
+                const script = page.locator('head script[src*="/dotdigital-configuration."]');
+                await expect(script).toHaveCount(1);
+                await expect(script).toHaveAttribute('integrity', /^sha(256|384|512)-.+/);
+            }
+
             await expect.poll(() => page.evaluate(() => (window as any).__ddgConfiguration?.personalization?.sessionId ?? ''))
                 .toMatch(/^\w{8,}$/);
 
             await new Field(page, 'customer.email').fill(email);
 
-            await expect.poll(() => page.evaluate(() => (window as any).__ddgIdentified ?? []))
-                .toContainEqual({email});
+            if (theme.name === 'Hyvä') {
+                await expect(page.locator('#dotdigital-email-capture-config, script[src*="/emailCapture."]')).toHaveCount(0);
+                expect(await page.evaluate(() => (window as any).__ddgIdentified ?? [])).toEqual([]);
+            } else {
+                await expect.poll(() => page.evaluate(() => (window as any).__ddgIdentified ?? []))
+                    .toContainEqual({email});
+            }
             expect(tagRequests).toHaveLength(1);
             expect(captureRequests).toEqual([]);
         });
